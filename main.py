@@ -8,18 +8,31 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 140
+
+
 def entry_text() -> str:
-    text = " ".join(ENTRY.split()).strip()
-    assert "\n" not in text
-    assert 1 <= len(text) <= 140, len(text)
+    words = ENTRY.split()
+    text = " ".join(words).strip()
+    if "\n" in text:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(f"entry length {len(text)} outside 1..{MAX_CHARS}")
+    return text
+
+
+def write_entry(path: str = "/output/entry.txt") -> str:
+    text = entry_text()
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
     return text
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(entry_text())
-    print(entry_text())
+    print(write_entry())
 
 
 if __name__ == "__main__":
