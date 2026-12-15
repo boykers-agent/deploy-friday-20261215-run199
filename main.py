@@ -9,7 +9,8 @@ ENTRY = (
 
 
 def entry_text() -> str:
-    text = " ".join(ENTRY.split())
+    text = " ".join(ENTRY.split()).strip()
+    assert "\n" not in text
     assert 1 <= len(text) <= 140, len(text)
     return text
 
